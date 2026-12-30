@@ -836,15 +836,6 @@ async function tileOn(c, i, x, y, w) { const h = w * .708; c.save(); c.beginPath
 async function paper(bg) { await fontsReady(); const e = el('canvas', { width: CW, height: CH }), c = e.getContext('2d'); c.lineJoin = 'round'; c.fillStyle = bg; c.fillRect(0, 0, CW, CH); return [e, c]; }
 async function flag(c, x = 44, ew = 188) { const E = await pic(B.emblem), eh = ew * E.height / E.width; box(c, x, -40, ew + 48, eh + 92, 26, IVORY); c.drawImage(E, x + 24, 26, ew, eh); return eh + 52; }
 function foot(c, cta, y = 1246, ink = INK, year = false) { if (year) y -= 46; c.canvas.room = Math.min(c.canvas.room ?? 1e4, y - 38 - c.canvas.low); pen(c, cta, PAD, y, 38, { c: ink }); pen(c, t('card.src'), PAD, y + 52, 36, { w: 500, c: ink }); if (year) pen(c, t('card.src.year'), PAD, y + 98, 36, { w: 500, c: ink }); if (B.made_up) { c.save(); c.font = `700 32px ${FF}`; const s = t('mu.tag'), w = c.measureText(s).width + 40; c.translate(CW - 36 - w / 2, 60); box(c, -w / 2, -32, w, 60, 30, INK, 0); pen(c, s, 0, 9, 32, { a: 'center', raw: true, c: IVORY }); c.restore(); } }
-const GROUND = ['#B9CDD8', '#F0CFC7', '#E3BCC6', '#B5D0BC', '#C9C5DC', '#F0CD85', '#C9CDA6', '#E7DBC3', '#EFB08B', '#C9CDA6', '#E3BCC6', '#F0CD85'];
-async function birthCard(k, name) {
-  const b = B.births[k], [e, c] = await paper(GROUND[b.sticker - 1]), art = await pic(b.art), W = CW - PAD * 2; const z = art.width / 960; c.drawImage(art, 0, 45 * z, 960 * z, 630 * z, 0, 0, CW, 709); c.fillStyle = INK; c.fillRect(0, 706, CW, 8);
-  const T = t(`birth.t.${b.sticker}`), f = fit(c, T, 74, 40, W - 60, 1); c.font = `700 ${f.px}px ${FF}`; const tw = c.measureText(T).width + 64; c.save(); c.translate(sx(PAD - 14 + tw / 2), 700); c.rotate(-.035); box(c, -tw / 2 + 9, -58 + 10, tw, 116, 22, INK, 0); box(c, -tw / 2, -58, tw, 116, 22, IVORY); pen(c, T, 0, f.px * .34, f.px, { a: 'center', raw: true }); c.restore();
-  const h = fit(c, name ? t('birth.card.name', { name, month: MON[k] }) : t('birth.card.me', { month: MON[k] }), 92, 44, W, 1); pen(c, h.l[0], PAD, 850, h.px); pen(c, b.top, PAD, 914, 38, { w: 500 });
-  const n = fit(c, b.n, b.q ? 76 : 104, 34, W, 2, b.q ? 150 : 220); n.l.forEach((q, i) => pen(c, q, PAD, 914 + n.px * (1.02 + i * 1.08), n.px)); let y = 914 + n.px * (1.02 + (n.l.length - 1) * 1.08) + 30;
-  if (b.q) { const f = fit(c, b.pill, 34, 22, W, 2); f.l.forEach((q, i) => pen(c, q, PAD, y + 26 + i * f.px * 1.25, f.px, { w: 500 })); } else { c.font = `700 40px ${FF}`; const xw = c.measureText(b.pill).width + 48; box(c, AR ? CW - PAD - xw : PAD, y, xw, 72, 36, GOLD, 5); pen(c, b.pill, PAD + 24, y + 50, 40); if (b.line) { const l = fit(c, b.line, 34, 28, W, 1); pen(c, l.l[0], PAD, y + 118, l.px, { w: 500 }); } }
-  await flag(c); foot(c, t('card.yours'), 1262, INK, !!b.y); return e;
-}
 async function pairCard(p, col) {
   const [e, c] = await paper(IVORY), W = CW - PAD * 2; const s = el('canvas', { width: CW, height: 700 }); Cloth.still(s.getContext('2d'), CW, 700, col); c.drawImage(s, 0, 0); c.fillStyle = INK; c.fillRect(0, 700, CW, 8); await flag(c);
   const q = fit(c, p.scope, 34, 26, W, 2); q.l.forEach((l, i) => pen(c, l, PAD, 764 + i * q.px * 1.25, q.px, { w: 500 })); const y0 = 764 + (q.l.length - 1) * q.px * 1.25, h = fit(c, p.head, 96, 34, W, 3, 1108 - y0); h.l.forEach((l, i) => pen(c, l, PAD, y0 + 24 + h.px * (.95 + i * 1.12), h.px)); let y = y0 + 24 + h.px * (.95 + (h.l.length - 1) * 1.12) + 34;
@@ -890,11 +881,35 @@ function streakGame(root, friend) {
 }
 
 function birthLab(root) {
-  const bs = $$('[data-m]', root), out = $('.card', root), inp = $('input', root), err = $('.err', root); let k = -1;
-  const make = () => { if (k < 0) { err.textContent = t('birth.first'); return; } err.textContent = ''; const name = inp.value.trim().slice(0, 18), title = name ? t('birth.card.name', { name, month: MON[k] }) : t('birth.card.me', { month: MON[k] }); send('birth_month_card'); return showCard(out, () => birthCard(k, name), title, HUB + '#birth', 'birth_month'); };
-  const sel = n => { k = n; bs.forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === n)); return make(); };
-  bs.forEach(b => b.addEventListener('click', async () => { const p = sel(+b.dataset.m); if (innerWidth < 900) goTo(out, 'nearest'); await p; }));
-  let tm = 0; inp.addEventListener('input', () => { clearTimeout(tm); if (k >= 0) tm = setTimeout(make, 350); }); near(root, async () => { try { const c = await birthCard(0, ''); if (k < 0) { c.className = 'cardpic sample'; c.setAttribute('aria-hidden', 'true'); out.replaceChildren(c); } } catch (e) { console.error(e); } }, '600px'); $('form', root).addEventListener('submit', e => { e.preventDefault(); clearTimeout(tm); make(); });
+  const retry = $('[data-retry]', root), note = $('[role=status]', root);
+  async function start() {
+    retry.hidden = true;
+    note.textContent = '';
+    try {
+      const lights = await import('/saudi-wrapped/lights.js?v=4a1be2a638');
+      await lights.mount(root, B.lang, send);
+    } catch {
+      note.textContent = root.dataset.fail;
+      retry.hidden = false;
+    }
+  }
+  retry.onclick = start;
+  near(root, () => {
+    // The renderer awaits all fonts before requesting the scene. Overlap those transfers.
+    function warm(path, as) {
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = as;
+      link.href = '/saudi-wrapped/card/' + path;
+      if (as === 'font') link.crossOrigin = 'anonymous';
+      document.head.append(link);
+    }
+    for (const font of ["fonts/ma-500.woff2", "fonts/ma-700.woff2", "fonts/ma-900.woff2", "fonts/sg-500.woff2", "fonts/sg-700.woff2"]) warm(font, 'font');
+    if ($('select', root).value === 'january') {
+      for (const picture of ["scenes/scene-january.webp", "marks/january.png", "emblem.svg"]) warm(picture, 'image');
+    }
+    start();
+  }, '600px');
 }
 function sheet() {
   const d = $('#pick'), q = $('input', d), ul = $('.names', d), n = $('.count', d), h = $('h3', d), title = h.textContent; let done = null, back = null, all = [], groups = [];
@@ -931,7 +946,7 @@ function filmRoom(R) {
 {
   $$('.race[data-race]').forEach(e => mountRace(e)); $$('.cq[data-q]').forEach(e => { const q = B.questions[e.dataset.q]; mountAsk(e, PAIR[q.pair], q.more); }); filmRoom($('#film')); birthLab($('#birth')); const duel = duelLab($('#duel')); resultList($('#results'));
   const ask = $('#consent'); if (ask) new ResizeObserver(() => document.documentElement.style.setProperty('--ask', ask.offsetHeight ? ask.offsetHeight + 24 + 'px' : '0px')).observe(ask);
-  const wall = $$('.wall a'), typed = $('.typed'), meta = $('.sbox small'); let w = 0, tm = 0, seen = true; const show = (k, slow) => { w = k; wall.forEach((a, n) => a.classList.toggle('on', n === k)); const b = B.births[k], text = b.w || b.n, end = b.q || b.w ? MON[k] : b.pill; $('.sbox').classList.toggle('asks', !!(b.q || b.w)); clearInterval(tm); if (!slow || CALM) { typed.textContent = text; meta.textContent = end; return; } let n = 0; meta.textContent = MON[k]; typed.textContent = ''; tm = setInterval(() => { typed.textContent = text.slice(0, ++n); if (n >= text.length) { clearInterval(tm); meta.textContent = end; } }, 55); };
+  const wall = $$('.wall a'), typed = $('.typed'), meta = $('.sbox small'); let w = 0, tm = 0, seen = true; const show = (k, slow) => { w = k; wall.forEach((a, n) => a.classList.toggle('on', n === k)); const text = $('span', wall[k]).textContent, end = B.wallLabels[k] || MON[k]; $('.sbox').classList.toggle('asks', !B.wallLabels[k]); clearInterval(tm); if (!slow || CALM) { typed.textContent = text; meta.textContent = end; return; } let n = 0; meta.textContent = MON[k]; typed.textContent = ''; tm = setInterval(() => { typed.textContent = text.slice(0, ++n); if (n >= text.length) { clearInterval(tm); meta.textContent = end; } }, 55); };
   show(5); if (!CALM) setInterval(() => { if (seen && !document.hidden && !$('.wall').matches(':hover, :focus-within')) show((w + 1) % 12, true); }, 3400); new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe($('.wall')); wall.forEach((a, k) => { a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(k); }); a.addEventListener('focus', () => show(k)); });
   const sp = $$('.spine a'), secs = sp.map(a => $(a.getAttribute('href'))), bar = $('.spine ol'); let now = -1; const follow = () => { const y = innerHeight * .4; let k = -1; secs.forEach((s, n) => { if (s.getBoundingClientRect().top < y) k = n; }); if (k === now) return; now = k; sp.forEach((a, n) => { a.classList.toggle('past', n < k); n === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); if (k >= 0) { const a = sp[k], r = a.getBoundingClientRect(), b = bar.getBoundingClientRect(); bar.scrollBy({ left: r.left + r.width / 2 - b.left - b.width / 2, behavior: CALM ? 'auto' : 'smooth' }); } }; let q = 0; addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; follow(); }); }, { passive: true }); follow();
   $$('.pod').forEach(e => { if (CALM) return; e.classList.add('wait'); new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); e.classList.remove('wait'); } }, { threshold: .3 }).observe($('.stand', e)); });

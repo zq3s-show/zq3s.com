@@ -1,0 +1,363 @@
+{
+  "months": {
+    "january": {
+      "scene": "scenes/scene-january.webp",
+      "sign": [
+        54,
+        396,
+        1023,
+        826
+      ],
+      "calm": 858,
+      "mark": {
+        "kind": "logo",
+        "src": "marks/january.png",
+        "scale": 0.87,
+        "ground": "#070910"
+      },
+      "light": {
+        "top": "#80114d",
+        "bottom": "#470c49",
+        "lead": "#80114d",
+        "face": "#470c49",
+        "glow": "#98e8ff",
+        "hot": "#ffffff",
+        "side": "#190825",
+        "accent": "#ffacd9",
+        "shade": "#190825"
+      },
+      "shade": 0.55,
+      "letters": "backlit"
+    },
+    "february": {
+      "scene": "scenes/scene-february.webp",
+      "sign": [
+        56,
+        395,
+        1017,
+        825
+      ],
+      "calm": 858,
+      "mark": {
+        "kind": "photo",
+        "src": "marks/february.jpg",
+        "crop": [
+          0,
+          0,
+          600,
+          600
+        ]
+      },
+      "light": {
+        "top": "#10367e",
+        "bottom": "#07163b",
+        "lead": "#10367e",
+        "face": "#07163b",
+        "glow": "#518edf",
+        "hot": "#ffffff",
+        "side": "#060d23",
+        "accent": "#c4dfff",
+        "shade": "#060d23"
+      },
+      "shade": 0.55,
+      "letters": "backlit"
+    },
+    "march": {
+      "scene": "scenes/scene-march.webp",
+      "sign": [
+        58,
+        393,
+        1020,
+        828
+      ],
+      "calm": 858,
+      "mark": {
+        "kind": "logo",
+        "src": "marks/march.png",
+        "scale": 0.88,
+        "ground": "#070910"
+      },
+      "light": {
+        "top": "#71234a",
+        "bottom": "#400b32",
+        "lead": "#71234a",
+        "face": "#400b32",
+        "glow": "#ff9e9d",
+        "hot": "#ffffff",
+        "side": "#280c1c",
+        "accent": "#ffc8d2",
+        "shade": "#280c1c"
+      },
+      "letters": "backlit",
+      "shade": 0.55
+    },
+    "april": {
+      "scene": "scenes/scene-april.webp",
+      "sign": [
+        55,
+        391,
+        1025,
+        828
+      ],
+      "calm": 858,
+      "mark": {
+        "kind": "logo",
+        "src": "marks/april.png",
+        "scale": 0.73,
+        "ground": "#070910"
+      },
+      "light": {
+        "top": "#005842",
+        "bottom": "#002a24",
+        "lead": "#005842",
+        "face": "#002a24",
+        "glow": "#59ca9e",
+        "hot": "#ffffff",
+        "side": "#021d13",
+        "accent": "#adffdb",
+        "shade": "#021d13"
+      },
+      "letters": "backlit",
+      "shade": 0.55
+    },
+    "may": {
+      "scene": "scenes/scene-may.png",
+      "sign": [
+        54,
+        390,
+        1022,
+        826
+      ],
+      "mark": {
+        "src": "marks/may.jpg",
+        "kind": "photo",
+        "crop": [
+          395,
+          10,
+          610,
+          610
+        ]
+      },
+      "light": {
+        "glow": "#ffb14a",
+        "hot": "#fffdf6",
+        "face": "#ffeec4",
+        "side": "#5a2408",
+        "accent": "#ffd995",
+        "shade": "#0d0806"
+      },
+      "calm": 846,
+      "shade": 0.45
+    },
+    "june": {
+      "scene": "scenes/scene-june.webp",
+      "sign": [
+        49,
+        394,
+        1026,
+        828
+      ],
+      "calm": 858,
+      "mark": {
+        "kind": "logo",
+        "src": "marks/june.png",
+        "scale": 0.54,
+        "ground": "#070910"
+      },
+      "light": {
+        "top": "#794014",
+        "bottom": "#341600",
+        "lead": "#794014",
+        "face": "#341600",
+        "glow": "#e5a037",
+        "hot": "#ffffff",
+        "side": "#1b0f05",
+        "accent": "#ffde89",
+        "shade": "#1b0f05"
+      },
+      "shade": 0.55,
+      "letters": "backlit"
+    },
+    "july": {
+      "scene": "scenes/scene-july.webp",
+      "sign": [
+        56,
+        390,
+        1022,
+        830
+      ],
+      "calm": 858,
+      "mark": {
+        "kind": "photo",
+        "src": "marks/july.jpg",
+        "crop": [
+          0,
+          0,
+          600,
+          600
+        ]
+      },
+      "light": {
+        "top": "#163571",
+        "bottom": "#0e1245",
+        "lead": "#163571",
+        "face": "#0e1245",
+        "glow": "#5aaff5",
+        "hot": "#ffffff",
+        "side": "#08142c",
+        "accent": "#b4e6ff",
+        "shade": "#08142c"
+      },
+      "shade": 0.55,
+      "letters": "backlit"
+    },
+    "august": {
+      "scene": "scenes/scene-august.webp",
+      "sign": [
+        50,
+        390,
+        1028,
+        825
+      ],
+      "calm": 858,
+      "mark": {
+        "kind": "logo",
+        "src": "marks/august.png",
+        "scale": 0.76,
+        "ground": "#070910"
+      },
+      "light": {
+        "top": "#ffffff",
+        "bottom": "#fff8ef",
+        "lead": "#ffffff",
+        "face": "#fff8ef",
+        "glow": "#ff7513",
+        "hot": "#ffffff",
+        "side": "#220c04",
+        "accent": "#ffc08a",
+        "shade": "#220c04"
+      },
+      "shade": 0.55,
+      "letters": "lit"
+    },
+    "september": {
+      "scene": "scenes/scene-september.webp",
+      "sign": [
+        58,
+        394,
+        1017,
+        831
+      ],
+      "calm": 858,
+      "mark": {
+        "kind": "logo",
+        "src": "marks/september.png",
+        "scale": 0.86,
+        "ground": "#070910"
+      },
+      "light": {
+        "top": "#703112",
+        "bottom": "#321503",
+        "lead": "#703112",
+        "face": "#321503",
+        "glow": "#ee9053",
+        "hot": "#ffffff",
+        "side": "#241008",
+        "accent": "#ffd69c",
+        "shade": "#241008"
+      },
+      "shade": 0.55,
+      "letters": "backlit"
+    },
+    "october": {
+      "scene": "scenes/scene-october.png",
+      "sign": [
+        66,
+        388,
+        1012,
+        830
+      ],
+      "mark": {
+        "src": "marks/october.png",
+        "kind": "logo",
+        "ground": "#050505",
+        "scale": 0.86
+      },
+      "light": {
+        "glow": "#1fd6c8",
+        "top": "#1c1f7a",
+        "bottom": "#4a1277",
+        "side": "#0b0f3a",
+        "lead": "#1c1f7a",
+        "hot": "#ffffff",
+        "accent": "#7df5e4",
+        "shade": "#14143c"
+      },
+      "letters": "backlit",
+      "calm": 858,
+      "scene_chat": "scenes/scene-october-chat.png",
+      "shade": 0.45
+    },
+    "november": {
+      "scene": "scenes/scene-november.webp",
+      "sign": [
+        53,
+        395,
+        1024,
+        829
+      ],
+      "calm": 858,
+      "mark": {
+        "kind": "logo",
+        "src": "marks/november.png",
+        "scale": 0.84,
+        "ground": "#070910"
+      },
+      "light": {
+        "top": "#541889",
+        "bottom": "#330447",
+        "lead": "#541889",
+        "face": "#330447",
+        "glow": "#ff42c1",
+        "hot": "#ffffff",
+        "side": "#1d052c",
+        "accent": "#ffacee",
+        "shade": "#1d052c"
+      },
+      "shade": 0.55,
+      "letters": "backlit"
+    },
+    "december": {
+      "scene": "scenes/scene-december.webp",
+      "sign": [
+        56,
+        392,
+        1022,
+        828
+      ],
+      "calm": 858,
+      "mark": {
+        "kind": "logo",
+        "src": "marks/december.png",
+        "scale": 0.92,
+        "ground": "#070910"
+      },
+      "light": {
+        "top": "#18351b",
+        "bottom": "#071109",
+        "lead": "#18351b",
+        "face": "#071109",
+        "glow": "#98cb25",
+        "hot": "#ffffff",
+        "side": "#070d09",
+        "accent": "#d1ff71",
+        "shade": "#070d09"
+      },
+      "shade": 0.55,
+      "letters": "backlit"
+    }
+  },
+  "words": "WORDS.json",
+  "emblem": "emblem.svg",
+  "fonts": "fonts/"
+}

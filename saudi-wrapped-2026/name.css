@@ -72,9 +72,10 @@ html[lang=ar] .nyear .nbig{letter-spacing:0;line-height:1.4;font-size:clamp(23px
 .nwall{padding:14px var(--gut) 34px;border-bottom:var(--line)}
 .nwall .line{position:sticky;top:0;z-index:2;display:flex;align-items:center;min-height:86px;margin-inline:calc(var(--gut)*-1);padding:10px var(--gut);background:var(--ivory);font-weight:700;font-size:18px;line-height:1.35}
 .nwall ul{list-style:none;padding-top:4px!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:9px}
-.nwall button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:100%;height:100%;min-height:84px;padding:9px 3px 7px;border:2px solid var(--ink);border-radius:13px;background:#fff;color:var(--ink);font-weight:700;font-size:12.5px;line-height:1.2;text-align:center;cursor:pointer;overflow-wrap:anywhere;touch-action:manipulation;transition:background-color .15s,transform .15s}
+.nwall button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:100%;height:100%;min-height:84px;padding:9px 3px 7px;border:2px solid var(--ink);border-radius:13px;background:#fff;color:var(--ink);font-weight:700;font-size:12.5px;line-height:1.2;text-align:center;cursor:pointer;touch-action:manipulation;transition:background-color .15s,transform .15s}
 .nwall button .lg{width:56px;height:40px;border:0;border-radius:5px}
 .nwall .lgs .lg+.lg{margin-inline-start:-34px}
+.nwall .nlong{font-size:11px;letter-spacing:-.01em}.nwall .nwide{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
 .nwall small{font-weight:500;font-size:12px}
 .nwall button[aria-pressed=true]{background:var(--gold,#E3AE45);transform:translateY(-3px);box-shadow:0 3px 0 var(--ink)}
 .nwall button:focus-visible,.npanel :is(button,a):focus-visible,.non :focus-visible{outline:4px solid var(--dusty_blue);outline-offset:3px}
@@ -116,7 +117,7 @@ html[dir=rtl] .non .nfull svg{transform:scaleX(-1)}
  [data-page=name] #consent{max-width:620px;margin:18px auto}
  .nown article{padding-block:34px}.nown .lg{width:112px;height:79px}
  .nyear{padding-block:52px}.nyear ul{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-block:28px 24px}.nyear li{min-height:76px;font-size:17px}.nyear li.nup{font-size:19px}.nyear p:not(.nbig,.dec1){font-size:20px}
- .nwall{padding-block:40px 56px}.nwall ul{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px}.nwall button{min-height:112px;font-size:15px}.nwall button .lg{width:78px;height:55px}.nwall .line{font-size:26px}
+ .nwall{padding-block:40px 56px}.nwall ul{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px}.nwall button{min-height:112px;font-size:15px}.nwall .nlong{font-size:14px}.nwall .nwide{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.nwall button .lg{width:78px;height:55px}.nwall .line{font-size:26px}
  .non{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.non>*{padding-block:40px}.non .nfull{border-top:0;border-inline:2.5px solid var(--ivory)}.non .nrp{border-top:0}
  .non .nfull b{font-size:clamp(28px,2.6vw,46px)}
 }

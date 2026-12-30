@@ -159,7 +159,12 @@ async function answer(k) {
   const photo = data.n.ph ? pic(data.n.ph).then(i => { view.im = i; }, () => {}) : null;       // only now: before the tap it would cost every visitor its weight
   await view.off();
   said.textContent = data.said[k]; res.textContent = data.line; photo && photo.then(() => { if (state && view.im) { view.draw(); $('.nstage .cred').textContent = data.credit; } });
-  if (!more.firstChild) { more.innerHTML = data.html; wall(); }
+  if (!more.firstChild) {
+    more.innerHTML = data.html;
+    const next = more.querySelector('[data-turn]');
+    if (next) $('[data-again]').before(next);
+    wall();
+  }
   send.hidden = $('.how1').hidden = more.hidden = false; root.dataset.state = state = 'done'; said.focus({ preventScroll: true }); door.aside(false);
 }
 buttons.forEach((b, k) => b.addEventListener('click', () => answer(k)));
